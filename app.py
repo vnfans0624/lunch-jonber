@@ -7,7 +7,9 @@ import sys
 import webview
 
 TITLE = "점심까지 존버"
-W, H = 364, 168  # 웹 화면 520x240을 0.7배로 줄인 크기
+W, H = 255, 118  # 웹 화면 520x240을 0.49배로 줄인 크기
+STORE = os.path.join(os.environ.get("APPDATA", os.path.expanduser("~")), "LunchJonber")
+SETTINGS = os.path.join(STORE, "settings.json")
 MVP_URL = "https://piggyrun-mvp.vercel.app/"
 
 
@@ -55,6 +57,27 @@ class Api:
         if str(url).startswith(MVP_URL):
             import webbrowser
             webbrowser.open(MVP_URL)
+        return True
+
+    def load_settings(self):
+        # 출근·점심·퇴근 시각을 PC 파일에서 읽는다. 없거나 깨졌으면 None.
+        try:
+            import json
+            with open(SETTINGS, encoding="utf-8") as f:
+                d = json.load(f)
+            return d if isinstance(d, dict) else None
+        except Exception:
+            return None
+
+    def save_settings(self, d):
+        import json
+        keys = ("work", "start", "end", "leave", "skipWeekend")
+        clean = {k: d.get(k) for k in keys if isinstance(d, dict) and k in d}
+        os.makedirs(STORE, exist_ok=True)
+        tmp = SETTINGS + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(clean, f, ensure_ascii=False)
+        os.replace(tmp, SETTINGS)
         return True
 
     def fit(self, h=0):
@@ -126,7 +149,7 @@ def main():
         resizable=False,
         background_color="#FFF5F8",
     )
-    store = os.path.join(os.environ.get("APPDATA", os.path.expanduser("~")), "LunchJonber")
+    store = STORE
     os.makedirs(store, exist_ok=True)
     api._window.events.shown += place_later
     webview.start(private_mode=False, storage_path=store)
