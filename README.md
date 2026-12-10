@@ -7,15 +7,19 @@
 - 다른 창 위에 항상 떠 있고, 점심 10분 전·점심 시작·퇴근 시각에 Windows 알림을 보냅니다.
 - 출근·점심·퇴근 시각은 위젯의 톱니바퀴에서 바꿉니다.
 
-## 받기
+## 쓰기 (설치 파일 없음)
 
-**[LunchJonber.exe 내려받기](https://github.com/vnfans0624/lunch-jonber/releases/latest/download/LunchJonber.exe)** (Windows 10/11, 약 12MB)
+**https://vnfans0624.github.io/lunch-jonber/** 을 Edge나 Chrome으로 엽니다.
 
-1. 내려받은 `LunchJonber.exe`를 더블클릭합니다. 설치 과정은 없습니다.
-2. "Windows의 PC 보호" 창이 뜨면 **추가 정보 → 실행**을 누릅니다. 코드 서명을 하지 않은 프로그램이라 처음 한 번 뜰 수 있습니다.
-3. Windows 11의 **스마트 앱 컨트롤**이 켜진 PC에서는 서명 없는 프로그램이 실행되지 않을 수 있습니다.
+1. 주소창 오른쪽의 **앱 설치** 아이콘(또는 화면의 "앱으로 설치하기" 버튼)을 누릅니다.
+2. 바탕화면·시작 메뉴에 "점심까지 존버"가 생기고, 작은 창으로 열립니다.
+3. 알림을 받으려면 톱니바퀴에서 **알림 켜기**를 누르고 허용합니다. 위젯 창을 켜 둔 동안 알려 줍니다.
 
-지우려면 exe 파일을 삭제하면 됩니다. 설정은 `%APPDATA%\LunchJonber` 폴더에 남으니 함께 지워도 됩니다.
+exe가 아니라서 Windows의 스마트 앱 컨트롤에 막히지 않습니다. 지우려면 앱 창 오른쪽 위 메뉴(⋯)에서 제거합니다.
+
+### exe 판 (선택)
+
+[LunchJonber.exe](https://github.com/vnfans0624/lunch-jonber/releases/latest/download/LunchJonber.exe)는 항상 위에 떠 있는 테두리 없는 위젯입니다. 다만 코드 서명이 없어 **스마트 앱 컨트롤이 켜진 PC에서는 실행되지 않습니다.** 실행되는 PC에서도 "Windows의 PC 보호" 창이 뜨면 추가 정보 → 실행을 누릅니다.
 
 ## 직접 실행 (Python)
 

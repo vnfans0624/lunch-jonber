@@ -1,0 +1,15 @@
+{
+  "name": "점심까지 존버",
+  "short_name": "점심까지 존버",
+  "description": "때지가 점심·퇴근까지 남은 시간을 세어 주는 위젯",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFF5F8",
+  "theme_color": "#FF4F8B",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
